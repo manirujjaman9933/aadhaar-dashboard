@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const app = express();
+
 app.use(express.json());
 app.use(express.static("public"));
 
@@ -12,6 +13,11 @@ const DATA_FILE = "data.json";
 const readJSON = f => JSON.parse(fs.readFileSync(f));
 const writeJSON = (f, d) => fs.writeFileSync(f, JSON.stringify(d, null, 2));
 
+// HOME PAGE (THIS WAS MISSING)
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
+
 // Auto delete after 5 days
 function cleanOldData() {
   let data = readJSON(DATA_FILE);
@@ -20,11 +26,6 @@ function cleanOldData() {
   writeJSON(DATA_FILE, data);
 }
 cleanOldData();
-
-// HOMEPAGE ROUTE (IMPORTANT FOR RENDER)
-app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "index.html"));
-});
 
 // LOGIN
 app.post("/login", (req, res) => {
@@ -43,7 +44,7 @@ app.post("/createRetailer", (req, res) => {
   res.json({ success: true });
 });
 
-// ADD DATA (WITH AADHAAR)
+// ADD DATA
 app.post("/addData", (req, res) => {
   const data = readJSON(DATA_FILE);
   data.push({
@@ -80,8 +81,6 @@ app.post("/delete", (req, res) => {
   res.json({ success: true });
 });
 
-// PORT FIX FOR RENDER (MANDATORY)
+// IMPORTANT FOR RENDER
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log("Server running on port " + PORT);
-});
+app.listen(PORT, () => console.log("Server running on port", PORT));
