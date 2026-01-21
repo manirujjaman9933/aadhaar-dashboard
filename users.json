@@ -1,0 +1,12 @@
+[
+  {
+    "id": "admin",
+    "password": "admin123",
+    "role": "admin"
+  },
+  {
+    "id": "JAMTALA CAMP",
+    "password": "@7860@",
+    "role": "retailer"
+  }
+]
